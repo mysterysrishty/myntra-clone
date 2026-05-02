@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Myntra – Fashion That Speaks</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- ── TOAST ─────────────────────────────────────────────── -->
+  <div id="toast"></div>
+
+  <!-- ── NAVBAR ────────────────────────────────────────────── -->
+  <nav>
+    <div class="nav-left">
+      <div class="logo">myntra</div>
+      <ul class="nav-links">
+        <li onclick="filterProducts('men',null)">Men</li>
+        <li onclick="filterProducts('women',null)">Women</li>
+        <li onclick="filterProducts('kids',null)">Kids</li>
+        <li>Beauty</li>
+        <li>Studio</li>
+      </ul>
+    </div>
+    <div class="search-bar">
+      <i class="fa fa-search"></i>
+      <input type="text" id="searchInput" placeholder="Search for products, brands and more" oninput="searchProducts(this.value)" />
+    </div>
+    <div class="nav-right">
+      <div class="nav-btn" onclick="showToast('Login to access your profile 👤')">
+        <i class="fa fa-user"></i><span>Profile</span>
+      </div>
+      <div class="nav-btn" onclick="showToast('Wishlist is empty ♥')">
+        <i class="fa fa-heart"></i><span>Wishlist</span>
+      </div>
+      <div class="nav-btn" id="bagBtn" onclick="toggleCart()">
+        <i class="fa fa-shopping-bag"></i>
+        <span class="badge" id="cartBadge">0</span>
+        <span>Bag</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── OFFER STRIP ───────────────────────────────────────── -->
+  <div class="offer-strip">
+    <span><i class="fa fa-truck"></i>&nbsp; Free Delivery on orders above ₹499</span>
+    <span><i class="fa fa-tag"></i>&nbsp; 10% off on first order — USE: <b>NEW10</b></span>
+    <span><i class="fa fa-rotate-left"></i>&nbsp; Easy 30-day returns</span>
+  </div>
+
+  <!-- ── HERO ──────────────────────────────────────────────── -->
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">End of Season Sale</div>
+      <h1>Fashion that<br /><em>speaks</em> for you.</h1>
+      <p>Discover curated styles from top brands.<br />Up to 80% off on the latest trends.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+          Shop Now <i class="fa fa-arrow-right"></i>
+        </button>
+        <button class="btn-outline" onclick="showToast('Explore all 5000+ brands!')">
+          Explore Brands
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">5000+</span><span class="stat-label">Brands</span></div>
+        <div class="stat"><span class="stat-num">1M+</span><span class="stat-label">Products</span></div>
+        <div class="stat"><span class="stat-num">50M+</span><span class="stat-label">Customers</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card hc1">
+        <span>👗</span>
+        <div class="hc-label">Women's<br/>Edit</div>
+      </div>
+      <div class="hero-card hc2">
+        <span>👟</span>
+        <div class="hc-label">Footwear<br/>Deals</div>
+      </div>
+      <div class="hero-card hc3">
+        <span>👔</span>
+        <div class="hc-label">Men's<br/>Style</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CATEGORIES ────────────────────────────────────────── -->
+  <section class="section" id="categories">
+    <div class="section-head">
+      <h2 class="section-title">Shop by Category</h2>
+      <span class="see-all" onclick="showToast('All categories')">See All →</span>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card" onclick="filterProducts('women',null)"><div class="cat-img">👗</div><div class="cat-name">Women</div></div>
+      <div class="cat-card" onclick="filterProducts('men',null)"><div class="cat-img">👔</div><div class="cat-name">Men</div></div>
+      <div class="cat-card" onclick="filterProducts('kids',null)"><div class="cat-img">🧒</div><div class="cat-name">Kids</div></div>
+      <div class="cat-card" onclick="showToast('Footwear collection')"><div class="cat-img">👟</div><div class="cat-name">Footwear</div></div>
+      <div class="cat-card" onclick="showToast('Bags & Accessories')"><div class="cat-img">👜</div><div class="cat-name">Bags</div></div>
+      <div class="cat-card" onclick="showToast('Beauty products')"><div class="cat-img">💄</div><div class="cat-name">Beauty</div></div>
+      <div class="cat-card" onclick="showToast('Jewellery collection')"><div class="cat-img">💍</div><div class="cat-name">Jewellery</div></div>
+    </div>
+  </section>
+
+  <!-- ── BRAND STRIP ───────────────────────────────────────── -->
+  <div class="brand-strip">
+    <p class="brand-heading">Top Brands</p>
+    <div class="brands">
+      <span class="brand">H&M</span>
+      <span class="brand">Zara</span>
+      <span class="brand">Nike</span>
+      <span class="brand">Adidas</span>
+      <span class="brand">Puma</span>
+      <span class="brand">Levi's</span>
+      <span class="brand">Roadster</span>
+      <span class="brand">UCB</span>
+      <span class="brand">Mango</span>
+      <span class="brand">Only</span>
+    </div>
+  </div>
+
+  <!-- ── PRODUCTS ──────────────────────────────────────────── -->
+  <section class="section products-section" id="products">
+    <div class="section-head">
+      <h2 class="section-title">Trending Now</h2>
+      <span class="see-all">View All →</span>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+      <button class="filter-btn" onclick="filterProducts('women', this)">Women</button>
+      <button class="filter-btn" onclick="filterProducts('men', this)">Men</button>
+      <button class="filter-btn" onclick="filterProducts('kids', this)">Kids</button>
+      <button class="filter-btn" onclick="filterProducts('sale', this)">Sale</button>
+      <button class="filter-btn" onclick="filterProducts('new', this)">New Arrivals</button>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+
+  <!-- ── PROMO BANNERS ─────────────────────────────────────── -->
+  <div class="banner-row">
+    <div class="mini-banner mb1" onclick="filterProducts('women',null)">
+      <div class="mb-emoji">👗</div>
+      <div class="mb-tag">Women's Edit</div>
+      <h3>New Season<br/>Arrivals</h3>
+      <p>Fresh styles just dropped</p>
+    </div>
+    <div class="mini-banner mb2" onclick="filterProducts('men',null)">
+      <div class="mb-emoji">👔</div>
+      <div class="mb-tag">Men's Collection</div>
+      <h3>Style Up<br/>This Season</h3>
+      <p>Curated looks for every occasion</p>
+    </div>
+  </div>
+
+  <!-- ── FOOTER ────────────────────────────────────────────── -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Online Shopping</h4>
+        <ul>
+          <li><a>Men</a></li>
+          <li><a>Women</a></li>
+          <li><a>Kids</a></li>
+          <li><a>Home & Living</a></li>
+          <li><a>Beauty</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Policies</h4>
+        <ul>
+          <li><a>Contact Us</a></li>
+          <li><a>FAQ</a></li>
+          <li><a>T&C</a></li>
+          <li><a>Privacy Policy</a></li>
+          <li><a>Terms of Use</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Experience App</h4>
+        <ul>
+          <li><a>Download App</a></li>
+          <li><a>Myntra Insider</a></li>
+          <li><a>Gift Cards</a></li>
+          <li><a>Blog</a></li>
+          <li><a>Myntra Social</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Useful Links</h4>
+        <ul>
+          <li><a>Corporate Info</a></li>
+          <li><a>Careers</a></li>
+          <li><a>Press</a></li>
+          <li><a>Whitehat</a></li>
+          <li><a>Cleartrip</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-logo">myntra</div>
+      <div class="footer-copy">© 2025 Myntra Designs Pvt Ltd. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- ── STICKY CART BAR (like Spotify's bottom bar) ───────── -->
+  <div class="cart-bar" id="cartBar">
+    <div class="cart-bar-left">
+      <i class="fa fa-shopping-bag" style="font-size:20px;color:#fff;"></i>
+      <div class="cart-bar-info">
+        <span id="cartBarCount">0 items</span>
+        <span id="cartBarTotal">₹0</span>
+      </div>
+    </div>
+    <div class="cart-bar-items" id="cartBarItems"></div>
+    <div class="cart-bar-right">
+      <button onclick="placeOrder()">
+        Place Order <i class="fa fa-arrow-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
